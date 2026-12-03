@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["LogLevel"],"fn":["components","enable_component_by_name","set_stderr_level","set_syslog_level","stderr_level","syslog_level"],"macro":[["debug",1],["enable_component",1],["error",1],["info",1],["log",1],["log_enabled",1],["notice",1],["register_component",1],["warn",1]],"struct":["LogComponent","LogComponents"]};

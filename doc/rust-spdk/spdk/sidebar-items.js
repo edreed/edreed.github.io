@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"attr":["jsonrpc","main","module"],"mod":["alloc","bdev","cli","dma","env","errors","json","net","nvme","nvmf","runtime","scsi","sync","task","thread","time"],"struct":["Uuid"],"type":["Result"]};
+window.SIDEBAR_ITEMS = {"attr":["jsonrpc","main","module"],"mod":["alloc","bdev","cli","dma","env","errors","json","log","net","nvme","nvmf","runtime","scsi","sync","task","thread","time"],"struct":["Uuid"],"type":["Result"]};
