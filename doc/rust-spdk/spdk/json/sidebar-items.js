@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"enum":["Error","RpcInfallible"],"fn":["from_str","rpc_call","to_string"],"struct":["Deserializer","RpcError","Serializer"],"trait":["RpcCall"],"type":["Result"]};
+window.SIDEBAR_ITEMS = {"enum":["Error"],"fn":["from_str","to_string"],"struct":["Deserializer","RpcError","Serializer"],"type":["Result"]};
