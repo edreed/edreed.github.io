@@ -47,7 +47,7 @@
         // be destroyed.
         </span><span class="kw">let </span>desc = uring.open(<span class="bool-val">true</span>).unwrap();
         <span class="kw">let </span>io_chan = desc.io_channel().unwrap();
-        <span class="kw">let </span>layout = desc.device().layout_for_blocks(<span class="number">1</span>).unwrap();
+        <span class="kw">let </span>layout = desc.bdev().layout_for_blocks(<span class="number">1</span>).unwrap();
         <span class="kw">let </span><span class="kw-2">mut </span>buf = dma::Buffer::new_zeroed(layout).unwrap();
 
         <span class="macro">notice!</span>(<span class="string">"Writing \"{}\" to {}..."</span>, DATA, devname);

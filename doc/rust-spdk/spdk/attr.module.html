@@ -41,7 +41,7 @@ zeroed buffers for reads:</p>
     <span class="kw">const </span>NUM_BLOCKS: u64 = <span class="number">65536</span>;
 
     <span class="doccomment">/// Creates a new NullRs block device.
-    </span><span class="kw">pub async fn </span>new_device() -&gt; spdk::Result&lt;BDev&lt;Owned&gt;&gt; {
+    </span><span class="kw">pub async fn </span>new_bdev() -&gt; spdk::Result&lt;BDev&lt;Owned&gt;&gt; {
         NullRsModule::new_bdev_builder(<span class="string">c"null-rs"</span>, <span class="self">Self</span>::BLOCK_SIZE, <span class="self">Self</span>::NUM_BLOCKS)
             .build()
             .<span class="kw">await
@@ -92,7 +92,7 @@ zeroed buffers for reads:</p>
 <span class="doccomment">/// A program that creates and writes to the NullRs block device.
 </span><span class="attr">#[spdk::main]
 </span><span class="kw">async fn </span>main() {
-    <span class="kw">let </span>null = NullRs::new_device().<span class="kw">await</span>.unwrap();
+    <span class="kw">let </span>null = NullRs::new_bdev().<span class="kw">await</span>.unwrap();
 
     thread::spawn_local(<span class="kw">async </span>{
         <span class="comment">// Open the NullRs block device in a separate asynchronous task to scope the lifetime of

@@ -57,7 +57,9 @@
 <a href=#57 id=57 data-nosnippet>57</a>    </span><span class="kw">pub fn </span>thread(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; Thread&lt;thread::OwnedBy&lt;<span class="lifetime">'_</span>, <span class="self">Self</span>&gt;&gt; {
 <a href=#58 id=58 data-nosnippet>58</a>        <span class="comment">// SAFETY: The thread associated with the I/O channel is guaranteed to be non-null and
 <a href=#59 id=59 data-nosnippet>59</a>        // valid for the lifetime of the I/O channel.
-<a href=#60 id=60 data-nosnippet>60</a>        </span><span class="kw">unsafe </span>{ Thread::with_owner(<span class="self">self</span>, spdk_io_channel_get_thread(<span class="self">self</span>.channel.as_ptr())) }
-<a href=#61 id=61 data-nosnippet>61</a>    }
-<a href=#62 id=62 data-nosnippet>62</a>}
+<a href=#60 id=60 data-nosnippet>60</a>        </span><span class="kw">unsafe </span>{
+<a href=#61 id=61 data-nosnippet>61</a>            Thread::with_owner_from_raw(<span class="self">self</span>, spdk_io_channel_get_thread(<span class="self">self</span>.channel.as_ptr()))
+<a href=#62 id=62 data-nosnippet>62</a>        }
+<a href=#63 id=63 data-nosnippet>63</a>    }
+<a href=#64 id=64 data-nosnippet>64</a>}
 </code></pre></div></section></main></body></html>

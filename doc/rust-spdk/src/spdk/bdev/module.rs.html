@@ -242,7 +242,7 @@
 <a href=#242 id=242 data-nosnippet>242</a>    </span><span class="kw">unsafe extern </span><span class="string">"C" </span><span class="kw">fn </span>examine_config(bdev: <span class="kw-2">*mut </span>spdk_bdev) {
 <a href=#243 id=243 data-nosnippet>243</a>        <span class="kw">let </span>examiner = Examiner::new();
 <a href=#244 id=244 data-nosnippet>244</a>        <span class="comment">// SAFETY: The `bdev` pointer is guaranteed to be non-null and valid for the lifetime of the examiner.
-<a href=#245 id=245 data-nosnippet>245</a>        </span><span class="kw">let </span>bdev = <span class="kw">unsafe </span>{ BDev::with_owner(<span class="kw-2">&amp;</span>examiner, bdev) };
+<a href=#245 id=245 data-nosnippet>245</a>        </span><span class="kw">let </span>bdev = <span class="kw">unsafe </span>{ BDev::with_owner_from_raw(<span class="kw-2">&amp;</span>examiner, bdev) };
 <a href=#246 id=246 data-nosnippet>246</a>
 <a href=#247 id=247 data-nosnippet>247</a>        T::instance().ctx.examine_config(bdev);
 <a href=#248 id=248 data-nosnippet>248</a>    }
@@ -260,7 +260,7 @@
 <a href=#260 id=260 data-nosnippet>260</a>        <span class="kw">let </span>examine_fut = <span class="kw">async move </span>{
 <a href=#261 id=261 data-nosnippet>261</a>            <span class="kw">let </span>examiner = Examiner::new();
 <a href=#262 id=262 data-nosnippet>262</a>            <span class="comment">// SAFETY: The `bdev` pointer is guaranteed to be non-null and valid for the lifetime of the examiner.
-<a href=#263 id=263 data-nosnippet>263</a>            </span><span class="kw">let </span>bdev = <span class="kw">unsafe </span>{ BDev::with_owner(<span class="kw-2">&amp;</span>examiner, bdev) };
+<a href=#263 id=263 data-nosnippet>263</a>            </span><span class="kw">let </span>bdev = <span class="kw">unsafe </span>{ BDev::with_owner_from_raw(<span class="kw-2">&amp;</span>examiner, bdev) };
 <a href=#264 id=264 data-nosnippet>264</a>
 <a href=#265 id=265 data-nosnippet>265</a>            T::instance().ctx.examine_disk(bdev).<span class="kw">await</span>;
 <a href=#266 id=266 data-nosnippet>266</a>        };

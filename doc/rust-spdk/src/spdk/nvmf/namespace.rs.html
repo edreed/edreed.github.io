@@ -32,10 +32,10 @@
 <a href=#32 id=32 data-nosnippet>32</a>    }
 <a href=#33 id=33 data-nosnippet>33</a>
 <a href=#34 id=34 data-nosnippet>34</a>    <span class="doccomment">/// Returns the block device backing the namespace.
-<a href=#35 id=35 data-nosnippet>35</a>    </span><span class="kw">pub fn </span>device(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; BDev&lt;OwnedBy&lt;<span class="lifetime">'_</span>, <span class="self">Self</span>&gt;&gt; {
+<a href=#35 id=35 data-nosnippet>35</a>    </span><span class="kw">pub fn </span>bdev(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; BDev&lt;OwnedBy&lt;<span class="lifetime">'_</span>, <span class="self">Self</span>&gt;&gt; {
 <a href=#36 id=36 data-nosnippet>36</a>        <span class="comment">// SAFETY: The block device associated with this namespace is guaranteed to be non-null and
 <a href=#37 id=37 data-nosnippet>37</a>        // valid lifetime of the namespace.
-<a href=#38 id=38 data-nosnippet>38</a>        </span><span class="kw">unsafe </span>{ BDev::with_owner(<span class="self">self</span>, spdk_nvmf_ns_get_bdev(<span class="self">self</span>.as_ptr())) }
+<a href=#38 id=38 data-nosnippet>38</a>        </span><span class="kw">unsafe </span>{ BDev::with_owner_from_raw(<span class="self">self</span>, spdk_nvmf_ns_get_bdev(<span class="self">self</span>.as_ptr())) }
 <a href=#39 id=39 data-nosnippet>39</a>    }
 <a href=#40 id=40 data-nosnippet>40</a>}
 <a href=#41 id=41 data-nosnippet>41</a>

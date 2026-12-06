@@ -183,7 +183,7 @@
 <a href=#183 id=183 data-nosnippet>183</a>    </span>}
 <a href=#184 id=184 data-nosnippet>184</a>
 <a href=#185 id=185 data-nosnippet>185</a>    <span class="doccomment">/// Consumes the boxed instance and returns a [`BDev&lt;Owned&gt;`] instance that owns the BDev.
-<a href=#186 id=186 data-nosnippet>186</a>    </span><span class="kw">pub fn </span>into_device(<span class="self">self</span>: Box&lt;<span class="self">Self</span>&gt;) -&gt; BDev&lt;Owned&gt; {
+<a href=#186 id=186 data-nosnippet>186</a>    </span><span class="kw">pub fn </span>into_owned(<span class="self">self</span>: Box&lt;<span class="self">Self</span>&gt;) -&gt; BDev&lt;Owned&gt; {
 <a href=#187 id=187 data-nosnippet>187</a>        BDev::new(OwnedImpl::new(<span class="self">self</span>)).into_owned()
 <a href=#188 id=188 data-nosnippet>188</a>    }
 <a href=#189 id=189 data-nosnippet>189</a>
@@ -298,7 +298,7 @@
 <a href=#298 id=298 data-nosnippet>298</a>        <span class="macro">debug_assert!</span>(io.thread().is_current());
 <a href=#299 id=299 data-nosnippet>299</a>
 <a href=#300 id=300 data-nosnippet>300</a>        <span class="kw">let </span>submit_fut = <span class="kw">async move </span>{
-<a href=#301 id=301 data-nosnippet>301</a>            <span class="kw">let </span>this = <span class="kw">unsafe </span>{ <span class="self">Self</span>::from_raw(io.bdev()) };
+<a href=#301 id=301 data-nosnippet>301</a>            <span class="kw">let </span>this = <span class="kw">unsafe </span>{ <span class="self">Self</span>::from_raw(io.raw_bdev()) };
 <a href=#302 id=302 data-nosnippet>302</a>            <span class="kw">let </span>res = T::handle_io(this, <span class="kw-2">&amp;</span>io_channel, <span class="kw-2">&amp;mut </span>io).<span class="kw">await</span>;
 <a href=#303 id=303 data-nosnippet>303</a>
 <a href=#304 id=304 data-nosnippet>304</a>            <span class="comment">// SAFETY: The I/O is completed on the submission thread.
@@ -614,7 +614,7 @@
 <a href=#614 id=614 data-nosnippet>614</a>
 <a href=#615 id=615 data-nosnippet>615</a>        bdev.register().<span class="kw">await</span><span class="question-mark">?</span>;
 <a href=#616 id=616 data-nosnippet>616</a>
-<a href=#617 id=617 data-nosnippet>617</a>        <span class="prelude-val">Ok</span>(bdev.into_device())
+<a href=#617 id=617 data-nosnippet>617</a>        <span class="prelude-val">Ok</span>(bdev.into_owned())
 <a href=#618 id=618 data-nosnippet>618</a>    }
 <a href=#619 id=619 data-nosnippet>619</a>}
 <a href=#620 id=620 data-nosnippet>620</a>
@@ -636,7 +636,7 @@
 <a href=#636 id=636 data-nosnippet>636</a>
 <a href=#637 id=637 data-nosnippet>637</a>        bdev.register().<span class="kw">await</span><span class="question-mark">?</span>;
 <a href=#638 id=638 data-nosnippet>638</a>
-<a href=#639 id=639 data-nosnippet>639</a>        <span class="prelude-val">Ok</span>(bdev.into_device())
+<a href=#639 id=639 data-nosnippet>639</a>        <span class="prelude-val">Ok</span>(bdev.into_owned())
 <a href=#640 id=640 data-nosnippet>640</a>    }
 <a href=#641 id=641 data-nosnippet>641</a>}
 <a href=#642 id=642 data-nosnippet>642</a>
@@ -668,7 +668,7 @@
 <a href=#668 id=668 data-nosnippet>668</a>
 <a href=#669 id=669 data-nosnippet>669</a>        bdev.register().<span class="kw">await</span><span class="question-mark">?</span>;
 <a href=#670 id=670 data-nosnippet>670</a>
-<a href=#671 id=671 data-nosnippet>671</a>        <span class="prelude-val">Ok</span>(bdev.into_device())
+<a href=#671 id=671 data-nosnippet>671</a>        <span class="prelude-val">Ok</span>(bdev.into_owned())
 <a href=#672 id=672 data-nosnippet>672</a>    }
 <a href=#673 id=673 data-nosnippet>673</a>}
 <a href=#674 id=674 data-nosnippet>674</a>

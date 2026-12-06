@@ -67,7 +67,7 @@
 <a href=#67 id=67 data-nosnippet>67</a>    ctx: <span class="kw-2">*mut </span>c_void,
 <a href=#68 id=68 data-nosnippet>68</a>) {
 <a href=#69 id=69 data-nosnippet>69</a>    <span class="kw">let </span>handler = <span class="kw">unsafe </span>{ <span class="kw-2">&amp;*</span>(ctx <span class="kw">as </span><span class="kw-2">*mut </span>T) };
-<a href=#70 id=70 data-nosnippet>70</a>    <span class="kw">let </span>device = <span class="kw">unsafe </span>{ BDev::with_owner(handler, bdev) };
+<a href=#70 id=70 data-nosnippet>70</a>    <span class="kw">let </span>device = <span class="kw">unsafe </span>{ BDev::with_owner_from_raw(handler, bdev) };
 <a href=#71 id=71 data-nosnippet>71</a>
 <a href=#72 id=72 data-nosnippet>72</a>    handler.handle_event(event.into(), <span class="kw-2">&amp;</span>device);
 <a href=#73 id=73 data-nosnippet>73</a>}
@@ -166,8 +166,8 @@
 <a href=#166 id=166 data-nosnippet>166</a>    }
 <a href=#167 id=167 data-nosnippet>167</a>
 <a href=#168 id=168 data-nosnippet>168</a>    <span class="doccomment">/// Returns the [`BDev`] associated with this [`Descriptor`].
-<a href=#169 id=169 data-nosnippet>169</a>    </span><span class="kw">pub fn </span>device(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; BDev&lt;OwnedBy&lt;<span class="lifetime">'_</span>, <span class="self">Self</span>&gt;&gt; {
-<a href=#170 id=170 data-nosnippet>170</a>        <span class="kw">unsafe </span>{ BDev::with_owner(<span class="self">self</span>, spdk_bdev_desc_get_bdev(<span class="self">self</span>.<span class="number">0</span>.as_ptr())) }
+<a href=#169 id=169 data-nosnippet>169</a>    </span><span class="kw">pub fn </span>bdev(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; BDev&lt;OwnedBy&lt;<span class="lifetime">'_</span>, <span class="self">Self</span>&gt;&gt; {
+<a href=#170 id=170 data-nosnippet>170</a>        <span class="kw">unsafe </span>{ BDev::with_owner_from_raw(<span class="self">self</span>, spdk_bdev_desc_get_bdev(<span class="self">self</span>.<span class="number">0</span>.as_ptr())) }
 <a href=#171 id=171 data-nosnippet>171</a>    }
 <a href=#172 id=172 data-nosnippet>172</a>
 <a href=#173 id=173 data-nosnippet>173</a>    <span class="doccomment">/// Returns an [`IoChannel`] for this [`Descriptor`].

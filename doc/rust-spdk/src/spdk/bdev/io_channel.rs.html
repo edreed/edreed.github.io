@@ -54,7 +54,7 @@
 <a href=#54 id=54 data-nosnippet>54</a>    {
 <a href=#55 id=55 data-nosnippet>55</a>        <span class="kw">let </span><span class="kw-2">mut </span>wait: spdk_bdev_io_wait_entry = <span class="kw">unsafe </span>{ mem::zeroed() };
 <a href=#56 id=56 data-nosnippet>56</a>
-<a href=#57 id=57 data-nosnippet>57</a>        wait.bdev = desc.device().as_ptr();
+<a href=#57 id=57 data-nosnippet>57</a>        wait.bdev = desc.bdev().as_ptr();
 <a href=#58 id=58 data-nosnippet>58</a>        wait.cb_fn = <span class="prelude-val">Some</span>(IoChannel::wait_io_complete);
 <a href=#59 id=59 data-nosnippet>59</a>        wait.cb_arg = p.clone().into_raw() <span class="kw">as </span><span class="kw-2">*mut </span><span class="kw">_</span>;
 <a href=#60 id=60 data-nosnippet>60</a>
@@ -81,7 +81,7 @@
 <a href=#81 id=81 data-nosnippet>81</a>    </span><span class="kw">pub fn </span>thread(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; Thread&lt;thread::OwnedBy&lt;<span class="lifetime">'_</span>, <span class="self">Self</span>&gt;&gt; {
 <a href=#82 id=82 data-nosnippet>82</a>        <span class="comment">// SAFETY: The thread associated with the I/O channel is guaranteed to be non-null and
 <a href=#83 id=83 data-nosnippet>83</a>        // valid for the lifetime of the I/O channel.
-<a href=#84 id=84 data-nosnippet>84</a>        </span><span class="kw">unsafe </span>{ Thread::with_owner(<span class="self">self</span>, spdk_io_channel_get_thread(<span class="self">self</span>.<span class="number">0</span>.as_ptr())) }
+<a href=#84 id=84 data-nosnippet>84</a>        </span><span class="kw">unsafe </span>{ Thread::with_owner_from_raw(<span class="self">self</span>, spdk_io_channel_get_thread(<span class="self">self</span>.<span class="number">0</span>.as_ptr())) }
 <a href=#85 id=85 data-nosnippet>85</a>    }
 <a href=#86 id=86 data-nosnippet>86</a>
 <a href=#87 id=87 data-nosnippet>87</a>    <span class="doccomment">/// Returns a pointer to the underlying [`spdk_io_channel`] struct.
@@ -367,7 +367,7 @@
 <a href=#367 id=367 data-nosnippet>367</a>            PhantomData::&lt;(<span class="kw-2">&amp;</span><span class="lifetime">'a </span><span class="self">Self</span>, <span class="kw-2">&amp;</span><span class="lifetime">'a </span>Descriptor&lt;<span class="lifetime">'a</span>, E&gt;, <span class="kw-2">&amp;</span><span class="lifetime">'a </span>B)&gt;,
 <a href=#368 id=368 data-nosnippet>368</a>            |this, p| {
 <a href=#369 id=369 data-nosnippet>369</a>                <span class="kw">let </span>buf = buf.as_ref();
-<a href=#370 id=370 data-nosnippet>370</a>                <span class="kw">let </span>logical_block_size = desc.device().logical_block_size() <span class="kw">as </span>usize;
+<a href=#370 id=370 data-nosnippet>370</a>                <span class="kw">let </span>logical_block_size = desc.bdev().logical_block_size() <span class="kw">as </span>usize;
 <a href=#371 id=371 data-nosnippet>371</a>
 <a href=#372 id=372 data-nosnippet>372</a>                <span class="kw">if </span>(buf.len() % logical_block_size) != <span class="number">0 </span>{
 <a href=#373 id=373 data-nosnippet>373</a>                    <span class="kw">return </span>Poll::Ready(<span class="prelude-val">Err</span>(EINVAL.into()));
@@ -612,7 +612,7 @@
 <a href=#612 id=612 data-nosnippet>612</a>            PhantomData::&lt;(<span class="kw-2">&amp;</span><span class="lifetime">'a </span><span class="self">Self</span>, <span class="kw-2">&amp;</span><span class="lifetime">'a </span>Descriptor&lt;<span class="lifetime">'a</span>, E&gt;, <span class="kw-2">&amp;</span><span class="lifetime">'a </span><span class="kw-2">mut </span>B)&gt;,
 <a href=#613 id=613 data-nosnippet>613</a>            |this, p| {
 <a href=#614 id=614 data-nosnippet>614</a>                <span class="kw">let </span>buf = buf.as_mut();
-<a href=#615 id=615 data-nosnippet>615</a>                <span class="kw">let </span>logical_block_size = desc.device().logical_block_size() <span class="kw">as </span>usize;
+<a href=#615 id=615 data-nosnippet>615</a>                <span class="kw">let </span>logical_block_size = desc.bdev().logical_block_size() <span class="kw">as </span>usize;
 <a href=#616 id=616 data-nosnippet>616</a>
 <a href=#617 id=617 data-nosnippet>617</a>                <span class="kw">if </span>(buf.len() % logical_block_size) != <span class="number">0 </span>{
 <a href=#618 id=618 data-nosnippet>618</a>                    <span class="kw">return </span>Poll::Ready(<span class="prelude-val">Err</span>(IoError::GeneralError(EINVAL)));
