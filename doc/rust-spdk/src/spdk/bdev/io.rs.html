@@ -20,7 +20,7 @@
 <a href=#20 id=20 data-nosnippet>20</a>/// # Notes
 <a href=#21 id=21 data-nosnippet>21</a>///
 <a href=#22 id=22 data-nosnippet>22</a>/// These are mapped directly to the corresponding [`spdk_bdev_io_type`] values.
-<a href=#23 id=23 data-nosnippet>23</a></span><span class="attr">#[derive(Copy, Clone, Eq, PartialEq)]
+<a href=#23 id=23 data-nosnippet>23</a></span><span class="attr">#[derive(Copy, Clone, Debug, Eq, PartialEq)]
 <a href=#24 id=24 data-nosnippet>24</a></span><span class="kw">pub enum </span>IoType {
 <a href=#25 id=25 data-nosnippet>25</a>    Invalid,
 <a href=#26 id=26 data-nosnippet>26</a>    Read,
@@ -177,7 +177,7 @@
 <a href=#177 id=177 data-nosnippet>177</a>    </span>Pending,
 <a href=#178 id=178 data-nosnippet>178</a>}
 <a href=#179 id=179 data-nosnippet>179</a>
-<a href=#180 id=180 data-nosnippet>180</a><span class="comment">// If this assertion failes, a new `spdk_bdev_io_status` may have been added and `IoError` should be
+<a href=#180 id=180 data-nosnippet>180</a><span class="comment">// If this assertion fails, a new `spdk_bdev_io_status` may have been added and `IoError` should be
 <a href=#181 id=181 data-nosnippet>181</a>// updated accordingly.
 <a href=#182 id=182 data-nosnippet>182</a></span><span class="macro">const_assert_eq!</span>(
 <a href=#183 id=183 data-nosnippet>183</a>    SPDK_BDEV_IO_STATUS_AIO_ERROR <span class="kw">as </span>i32,
