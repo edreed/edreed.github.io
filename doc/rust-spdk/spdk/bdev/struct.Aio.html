@@ -6,7 +6,7 @@
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>std::{
     ffi::CStr,
     fs::File,
-    io::{Read, Write},
+    io::{Cursor, Read, Write},
 };
 
 <span class="kw">use </span>spdk::{bdev, dma, log::notice, thread};
@@ -56,17 +56,17 @@
 
         <span class="macro">notice!</span>(<span class="string">"Writing \"{}\" to {}..."</span>, DATA, devname);
 
-        <span class="macro">write!</span>(buf.cursor_mut(), <span class="string">"{}"</span>, DATA).unwrap();
+        <span class="macro">write!</span>(Cursor::new(buf.as_slice_mut()), <span class="string">"{}"</span>, DATA).unwrap();
 
         io_chan.write_at(<span class="kw-2">&amp;</span>desc, <span class="kw-2">&amp;</span>buf, <span class="number">0</span>).<span class="kw">await</span>.unwrap();
 
-        buf.clear();
+        buf.zero_fill();
 
         io_chan.read_at(<span class="kw-2">&amp;</span>desc, <span class="kw-2">&amp;mut </span>buf, <span class="number">0</span>).<span class="kw">await</span>.unwrap();
 
         <span class="kw">let </span><span class="kw-2">mut </span>read_data = String::new();
 
-        buf.cursor()
+        Cursor::new(buf.as_slice())
             .take(DATA.len() <span class="kw">as </span>u64)
             .read_to_string(<span class="kw-2">&amp;mut </span>read_data)
             .unwrap();

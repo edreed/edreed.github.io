@@ -18,7 +18,7 @@ zeroed buffers for reads:</p>
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="doccomment">//! # NullRs BVDev Module
 //!
 //! A custom block device module that ignores write requests and returns zeroed blocks for reads.
-</span><span class="kw">use </span>std::io::Write;
+</span><span class="kw">use </span>std::io::{Cursor, Write};
 
 <span class="kw">use </span>spdk::{
     accel::Accelerator,
@@ -110,7 +110,7 @@ zeroed buffers for reads:</p>
         <span class="kw">let </span>layout = null.layout_for_blocks(<span class="number">1</span>).unwrap();
         <span class="kw">let </span><span class="kw-2">mut </span>buf = dma::Buffer::new_zeroed(layout).unwrap();
 
-        <span class="macro">write!</span>(buf.cursor_mut(), <span class="string">"Hello, World!"</span>).unwrap();
+        <span class="macro">write!</span>(Cursor::new(buf.as_slice_mut()), <span class="string">"Hello, World!"</span>).unwrap();
 
         ch.write_at(<span class="kw-2">&amp;</span>desc, <span class="kw-2">&amp;</span>buf, <span class="number">0</span>).<span class="kw">await</span>.unwrap();
     })
