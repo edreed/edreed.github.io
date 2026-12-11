@@ -1,5 +1,5 @@
 (function() {
-    const implementors = Object.fromEntries([["spdk",[["impl&lt;'de&gt; <a class=\"trait\" href=\"https://docs.rs/serde_core/1.0.229/serde_core/de/trait.Deserializer.html\" title=\"trait serde_core::de::Deserializer\">Deserializer</a>&lt;'de&gt; for &amp;mut <a class=\"struct\" href=\"spdk/json/struct.Deserializer.html\" title=\"struct spdk::json::Deserializer\">Deserializer</a>&lt;'de, '_&gt;",0]]]]);
+    const implementors = Object.fromEntries([["spdk",[["impl&lt;'de&gt; <a class=\"trait\" href=\"https://docs.rs/serde_core/1.0.230/serde_core/de/trait.Deserializer.html\" title=\"trait serde_core::de::Deserializer\">Deserializer</a>&lt;'de&gt; for &amp;mut <a class=\"struct\" href=\"spdk/json/struct.Deserializer.html\" title=\"struct spdk::json::Deserializer\">Deserializer</a>&lt;'de, '_&gt;",0]]]]);
     if (window.register_implementors) {
         window.register_implementors(implementors);
     } else {

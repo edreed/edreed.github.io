@@ -3,9 +3,9 @@
 and registers it with the SPDK block device module list.</p>
 <p>The singleton instance can be accessed using the <a href="../spdk/bdev/trait.ModuleInstance.html#tymethod.instance"><code>instance()</code></a> method of the <a href="../spdk/bdev/trait.ModuleInstance.html"><code>ModuleInstance&lt;T&gt;</code></a>
 trait.</p>
-<p>BDev implementors call the <a href="../spdk/bdev/trait.ModuleOps.html#tymethod.new_bdev"><code>new_bdev_builder()</code></a> method of the <code>ModuleOps</code> trait to create a
-builder to specify the attributes of a new block device. The builder’s <a href="../spdk/bdev/struct.BDevImplBuilder.html#tymethod.build"><code>build()</code></a>,
-<a href="../spdk/bdev/struct.BDevImplBuilder.html#tymethod.build_with_context"><code>build_with_context()</code></a> or <a href="../spdk/bdev/struct.BDevImplBuilder.html#tymethod.build_with_context_in_place"><code>build_with_context_in_place()</code></a> methods create and register the new
+<p>BDev implementors call the <a href="../spdk/bdev/trait.ModuleOps.html#method.new_bdev_builder"><code>new_bdev_builder()</code></a> method of the <code>ModuleOps</code> trait to create a
+builder to specify the attributes of a new block device. The builder’s <a href="../spdk/bdev/struct.BDevBuilder.html#method.build"><code>build()</code></a>,
+<a href="../spdk/bdev/struct.BDevBuilder.html#method.build_with_context"><code>build_with_context()</code></a> or <a href="../spdk/bdev/struct.BDevBuilder.html#method.build_with_context_in_place"><code>build_with_context_in_place()</code></a> methods create and register the new
 BDev instance with the SPDK global block device list.</p>
 <h2 id="attributes"><a class="doc-anchor" href="#attributes">§</a>Attributes</h2>
 <p>The <code>product_name</code> attribute can be used to specify a product name for the block device. If not
@@ -22,7 +22,7 @@ zeroed buffers for reads:</p>
 
 <span class="kw">use </span>spdk::{
     accel::Accelerator,
-    bdev::{BDev, BDevImpl, BDevOps, IoChannelImpl, IoRequest, IoType, ModuleOps, Owned},
+    bdev::{BDev, BDevOps, IoRequest, IoType, ModuleOps, Owned},
     dma,
     errors::Errno,
     thread,
@@ -72,15 +72,15 @@ zeroed buffers for reads:</p>
         })
     }
 
-    <span class="kw">async fn </span>handle_io&lt;<span class="lifetime">'io</span>&gt;(
-        _this: <span class="kw-2">&amp;</span><span class="lifetime">'io </span>BDevImpl&lt;<span class="self">Self</span>&gt;,
-        channel: <span class="kw-2">&amp;</span><span class="lifetime">'io </span>IoChannelImpl&lt;<span class="self">Self</span>::ChannelContext&gt;,
-        io: <span class="kw-2">&amp;</span><span class="lifetime">'io </span><span class="kw-2">mut </span>IoRequest&lt;<span class="self">Self</span>::IoContext&gt;,
+    <span class="kw">async fn </span>handle_io(
+        <span class="kw-2">&amp;</span><span class="self">self</span>,
+        channel: <span class="kw-2">&amp;</span><span class="self">Self</span>::ChannelContext,
+        io: <span class="kw-2">&amp;mut </span>IoRequest&lt;<span class="self">Self</span>::IoContext&gt;,
     ) -&gt; spdk::Result&lt;()&gt; {
         <span class="kw">if </span>io.io_type() == IoType::Read {
             <span class="kw">let </span>dst = io.buffers_mut();
 
-            channel.ctx().accel.fill(<span class="kw-2">&amp;mut </span>dst[<span class="number">0</span>], <span class="number">0</span>).<span class="kw">await</span><span class="question-mark">?</span>;
+            channel.accel.fill(<span class="kw-2">&amp;mut </span>dst[<span class="number">0</span>], <span class="number">0</span>).<span class="kw">await</span><span class="question-mark">?</span>;
         }
 
         <span class="prelude-val">Ok</span>(())
