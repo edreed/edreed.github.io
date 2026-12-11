@@ -19,8 +19,8 @@
 <a href=#19 id=19 data-nosnippet>19</a><span class="kw">use crate</span>::{
 <a href=#20 id=20 data-nosnippet>20</a>    <span class="prelude-ty">Result</span>, Uuid,
 <a href=#21 id=21 data-nosnippet>21</a>    bdev::{
-<a href=#22 id=22 data-nosnippet>22</a>        AsRawBDev, BDev, DifCheckFlag, DifPiFormat, DifType, IoChannel, IoError, IoType, Owned,
-<a href=#23 id=23 data-nosnippet>23</a>        OwnedOps,
+<a href=#22 id=22 data-nosnippet>22</a>        AsRawBDev, BDev, DifCheckFlag, DifPiFormat, DifType, IoChannel, IoChannelOps, IoError,
+<a href=#23 id=23 data-nosnippet>23</a>        IoType, Owned, OwnedOps,
 <a href=#24 id=24 data-nosnippet>24</a>    },
 <a href=#25 id=25 data-nosnippet>25</a>    errors::{ENOMEM, Errno},
 <a href=#26 id=26 data-nosnippet>26</a>    thread::{<span class="self">self</span>, Promise, Promissory},
@@ -34,7 +34,7 @@
 <a href=#34 id=34 data-nosnippet>34</a><span class="doccomment">/// A trait for implementing the BDev operations.
 <a href=#35 id=35 data-nosnippet>35</a></span><span class="kw">pub trait </span>BDevOps: Send + Sync {
 <a href=#36 id=36 data-nosnippet>36</a>    <span class="doccomment">/// The per-I/O channel context type for the BDev.
-<a href=#37 id=37 data-nosnippet>37</a>    </span><span class="kw">type </span>ChannelContext;
+<a href=#37 id=37 data-nosnippet>37</a>    </span><span class="kw">type </span>ChannelContext: IoChannelOps;
 <a href=#38 id=38 data-nosnippet>38</a>
 <a href=#39 id=39 data-nosnippet>39</a>    <span class="doccomment">/// The per-I/O context type for the BDev.
 <a href=#40 id=40 data-nosnippet>40</a>    </span><span class="kw">type </span>IoContext: Default;
