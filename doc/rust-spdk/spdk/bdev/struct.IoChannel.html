@@ -6,33 +6,33 @@
     zone_id: <a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.u64.html">u64</a>,
 ) -&gt; <a class="type" href="type.IoResult.html" title="type spdk::bdev::IoResult">IoResult</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.unit.html">()</a>&gt;<div class="where">where
     E: <a class="trait" href="trait.EventHandler.html" title="trait spdk::bdev::EventHandler">EventHandler</a>,</div></h4></section></summary><div class="docblock"><p>Resets the block device zone.</p>
-</div></details><details class="toggle method-toggle" open><summary><section id="method.write_at" class="method"><a class="src rightside" href="../../src/spdk/bdev/io_channel.rs.html#275-310">Source</a><h4 class="code-header">pub async fn <a href="#method.write_at" class="fn">write_at</a>&lt;'a, E&gt;(
-    &amp;'a self,
+</div></details><details class="toggle method-toggle" open><summary><section id="method.write_at" class="method"><a class="src rightside" href="../../src/spdk/bdev/io_channel.rs.html#275-310">Source</a><h4 class="code-header">pub async fn <a href="#method.write_at" class="fn">write_at</a>&lt;'a, 'b, E&gt;(
+    &amp;self,
     desc: &amp;'a <a class="struct" href="struct.Descriptor.html" title="struct spdk::bdev::Descriptor">Descriptor</a>&lt;'a, E&gt;,
-    buf: &amp;'a [<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.u8.html">u8</a>],
+    buf: &amp;'b [<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.u8.html">u8</a>],
     offset: <a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.u64.html">u64</a>,
 ) -&gt; <a class="type" href="type.IoResult.html" title="type spdk::bdev::IoResult">IoResult</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.unit.html">()</a>&gt;<div class="where">where
     E: <a class="trait" href="trait.EventHandler.html" title="trait spdk::bdev::EventHandler">EventHandler</a>,</div></h4></section></summary><div class="docblock"><p>Writes the data in the buffer to the block device at the specified byte offset.</p>
-</div></details><details class="toggle method-toggle" open><summary><section id="method.write_vectored_at" class="method"><a class="src rightside" href="../../src/spdk/bdev/io_channel.rs.html#313-350">Source</a><h4 class="code-header">pub async fn <a href="#method.write_vectored_at" class="fn">write_vectored_at</a>&lt;'a, E&gt;(
+</div></details><details class="toggle method-toggle" open><summary><section id="method.write_vectored_at" class="method"><a class="src rightside" href="../../src/spdk/bdev/io_channel.rs.html#313-350">Source</a><h4 class="code-header">pub async fn <a href="#method.write_vectored_at" class="fn">write_vectored_at</a>&lt;'a, 'b, E&gt;(
     &amp;self,
     desc: &amp;'a <a class="struct" href="struct.Descriptor.html" title="struct spdk::bdev::Descriptor">Descriptor</a>&lt;'a, E&gt;,
-    bufs: &amp;'a [<a class="struct" href="https://doc.rust-lang.org/nightly/core/io/io_slice/struct.IoSlice.html" title="struct core::io::io_slice::IoSlice">IoSlice</a>&lt;'a&gt;],
+    bufs: &amp;'b [<a class="struct" href="https://doc.rust-lang.org/nightly/core/io/io_slice/struct.IoSlice.html" title="struct core::io::io_slice::IoSlice">IoSlice</a>&lt;'b&gt;],
     offset: <a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.u64.html">u64</a>,
     length: <a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.u64.html">u64</a>,
 ) -&gt; <a class="type" href="type.IoResult.html" title="type spdk::bdev::IoResult">IoResult</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.unit.html">()</a>&gt;<div class="where">where
     E: <a class="trait" href="trait.EventHandler.html" title="trait spdk::bdev::EventHandler">EventHandler</a>,</div></h4></section></summary><div class="docblock"><p>Writes the data in the slice of buffers to the block device at the specified byte offset.</p>
-</div></details><details class="toggle method-toggle" open><summary><section id="method.write_blocks_at" class="method"><a class="src rightside" href="../../src/spdk/bdev/io_channel.rs.html#355-396">Source</a><h4 class="code-header">pub async fn <a href="#method.write_blocks_at" class="fn">write_blocks_at</a>&lt;'a, E&gt;(
+</div></details><details class="toggle method-toggle" open><summary><section id="method.write_blocks_at" class="method"><a class="src rightside" href="../../src/spdk/bdev/io_channel.rs.html#355-396">Source</a><h4 class="code-header">pub async fn <a href="#method.write_blocks_at" class="fn">write_blocks_at</a>&lt;'a, 'b, E&gt;(
     &amp;self,
     desc: &amp;'a <a class="struct" href="struct.Descriptor.html" title="struct spdk::bdev::Descriptor">Descriptor</a>&lt;'a, E&gt;,
-    buf: &amp;'a [<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.u8.html">u8</a>],
+    buf: &amp;'b [<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.u8.html">u8</a>],
     offset_blocks: <a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.u64.html">u64</a>,
 ) -&gt; <a class="type" href="type.IoResult.html" title="type spdk::bdev::IoResult">IoResult</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.unit.html">()</a>&gt;<div class="where">where
     E: <a class="trait" href="trait.EventHandler.html" title="trait spdk::bdev::EventHandler">EventHandler</a>,</div></h4></section></summary><div class="docblock"><p>Writes the data in the buffer to the block device at the specified block offset.</p>
 <p>The buffer length must be a multiple of the block size of the device.</p>
-</div></details><details class="toggle method-toggle" open><summary><section id="method.write_vectored_blocks_at" class="method"><a class="src rightside" href="../../src/spdk/bdev/io_channel.rs.html#399-436">Source</a><h4 class="code-header">pub async fn <a href="#method.write_vectored_blocks_at" class="fn">write_vectored_blocks_at</a>&lt;'a, E&gt;(
+</div></details><details class="toggle method-toggle" open><summary><section id="method.write_vectored_blocks_at" class="method"><a class="src rightside" href="../../src/spdk/bdev/io_channel.rs.html#399-436">Source</a><h4 class="code-header">pub async fn <a href="#method.write_vectored_blocks_at" class="fn">write_vectored_blocks_at</a>&lt;'a, 'b, E&gt;(
     &amp;self,
     desc: &amp;'a <a class="struct" href="struct.Descriptor.html" title="struct spdk::bdev::Descriptor">Descriptor</a>&lt;'a, E&gt;,
-    bufs: &amp;'a [<a class="struct" href="https://doc.rust-lang.org/nightly/core/io/io_slice/struct.IoSlice.html" title="struct core::io::io_slice::IoSlice">IoSlice</a>&lt;'a&gt;],
+    bufs: &amp;'b [<a class="struct" href="https://doc.rust-lang.org/nightly/core/io/io_slice/struct.IoSlice.html" title="struct core::io::io_slice::IoSlice">IoSlice</a>&lt;'b&gt;],
     offset_blocks: <a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.u64.html">u64</a>,
     num_blocks: <a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.u64.html">u64</a>,
 ) -&gt; <a class="type" href="type.IoResult.html" title="type spdk::bdev::IoResult">IoResult</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.unit.html">()</a>&gt;<div class="where">where
@@ -51,33 +51,33 @@
     num_blocks: <a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.u64.html">u64</a>,
 ) -&gt; <a class="type" href="type.IoResult.html" title="type spdk::bdev::IoResult">IoResult</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.unit.html">()</a>&gt;<div class="where">where
     E: <a class="trait" href="trait.EventHandler.html" title="trait spdk::bdev::EventHandler">EventHandler</a>,</div></h4></section></summary><div class="docblock"><p>Writes zeroes to the block device at the specified block offset.</p>
-</div></details><details class="toggle method-toggle" open><summary><section id="method.read_at" class="method"><a class="src rightside" href="../../src/spdk/bdev/io_channel.rs.html#513-548">Source</a><h4 class="code-header">pub async fn <a href="#method.read_at" class="fn">read_at</a>&lt;'a, E&gt;(
+</div></details><details class="toggle method-toggle" open><summary><section id="method.read_at" class="method"><a class="src rightside" href="../../src/spdk/bdev/io_channel.rs.html#513-548">Source</a><h4 class="code-header">pub async fn <a href="#method.read_at" class="fn">read_at</a>&lt;'a, 'b, E&gt;(
     &amp;self,
     desc: &amp;'a <a class="struct" href="struct.Descriptor.html" title="struct spdk::bdev::Descriptor">Descriptor</a>&lt;'a, E&gt;,
-    buf: &amp;'a mut [<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.u8.html">u8</a>],
+    buf: &amp;'b mut [<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.u8.html">u8</a>],
     offset: <a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.u64.html">u64</a>,
 ) -&gt; <a class="type" href="type.IoResult.html" title="type spdk::bdev::IoResult">IoResult</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.unit.html">()</a>&gt;<div class="where">where
     E: <a class="trait" href="trait.EventHandler.html" title="trait spdk::bdev::EventHandler">EventHandler</a>,</div></h4></section></summary><div class="docblock"><p>Reads data from the block device at the specified byte offset into the buffer.</p>
-</div></details><details class="toggle method-toggle" open><summary><section id="method.read_vectored_at" class="method"><a class="src rightside" href="../../src/spdk/bdev/io_channel.rs.html#551-588">Source</a><h4 class="code-header">pub async fn <a href="#method.read_vectored_at" class="fn">read_vectored_at</a>&lt;'a, E&gt;(
+</div></details><details class="toggle method-toggle" open><summary><section id="method.read_vectored_at" class="method"><a class="src rightside" href="../../src/spdk/bdev/io_channel.rs.html#551-588">Source</a><h4 class="code-header">pub async fn <a href="#method.read_vectored_at" class="fn">read_vectored_at</a>&lt;'a, 'b, E&gt;(
     &amp;self,
     desc: &amp;'a <a class="struct" href="struct.Descriptor.html" title="struct spdk::bdev::Descriptor">Descriptor</a>&lt;'a, E&gt;,
-    bufs: &amp;'a mut [<a class="struct" href="https://doc.rust-lang.org/nightly/core/io/io_slice/struct.IoSliceMut.html" title="struct core::io::io_slice::IoSliceMut">IoSliceMut</a>&lt;'a&gt;],
+    bufs: &amp;'b mut [<a class="struct" href="https://doc.rust-lang.org/nightly/core/io/io_slice/struct.IoSliceMut.html" title="struct core::io::io_slice::IoSliceMut">IoSliceMut</a>&lt;'b&gt;],
     offset: <a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.u64.html">u64</a>,
     length: <a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.u64.html">u64</a>,
 ) -&gt; <a class="type" href="type.IoResult.html" title="type spdk::bdev::IoResult">IoResult</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.unit.html">()</a>&gt;<div class="where">where
     E: <a class="trait" href="trait.EventHandler.html" title="trait spdk::bdev::EventHandler">EventHandler</a>,</div></h4></section></summary><div class="docblock"><p>Reads data from the block device at the specified byte offset into the slice of buffers.</p>
-</div></details><details class="toggle method-toggle" open><summary><section id="method.read_blocks_at" class="method"><a class="src rightside" href="../../src/spdk/bdev/io_channel.rs.html#593-634">Source</a><h4 class="code-header">pub async fn <a href="#method.read_blocks_at" class="fn">read_blocks_at</a>&lt;'a, E&gt;(
+</div></details><details class="toggle method-toggle" open><summary><section id="method.read_blocks_at" class="method"><a class="src rightside" href="../../src/spdk/bdev/io_channel.rs.html#593-634">Source</a><h4 class="code-header">pub async fn <a href="#method.read_blocks_at" class="fn">read_blocks_at</a>&lt;'a, 'b, E&gt;(
     &amp;self,
     desc: &amp;'a <a class="struct" href="struct.Descriptor.html" title="struct spdk::bdev::Descriptor">Descriptor</a>&lt;'a, E&gt;,
-    buf: &amp;'a mut [<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.u8.html">u8</a>],
+    buf: &amp;'b mut [<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.u8.html">u8</a>],
     offset_blocks: <a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.u64.html">u64</a>,
 ) -&gt; <a class="type" href="type.IoResult.html" title="type spdk::bdev::IoResult">IoResult</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.unit.html">()</a>&gt;<div class="where">where
     E: <a class="trait" href="trait.EventHandler.html" title="trait spdk::bdev::EventHandler">EventHandler</a>,</div></h4></section></summary><div class="docblock"><p>Reads data from the block device at the specified block offset into the buffer.</p>
 <p>The buffer must be a multiple of the block size of the device.</p>
-</div></details><details class="toggle method-toggle" open><summary><section id="method.read_vectored_blocks_at" class="method"><a class="src rightside" href="../../src/spdk/bdev/io_channel.rs.html#637-674">Source</a><h4 class="code-header">pub async fn <a href="#method.read_vectored_blocks_at" class="fn">read_vectored_blocks_at</a>&lt;'a, E&gt;(
+</div></details><details class="toggle method-toggle" open><summary><section id="method.read_vectored_blocks_at" class="method"><a class="src rightside" href="../../src/spdk/bdev/io_channel.rs.html#637-674">Source</a><h4 class="code-header">pub async fn <a href="#method.read_vectored_blocks_at" class="fn">read_vectored_blocks_at</a>&lt;'a, 'b, E&gt;(
     &amp;self,
     desc: &amp;'a <a class="struct" href="struct.Descriptor.html" title="struct spdk::bdev::Descriptor">Descriptor</a>&lt;'a, E&gt;,
-    bufs: &amp;'a mut [<a class="struct" href="https://doc.rust-lang.org/nightly/core/io/io_slice/struct.IoSliceMut.html" title="struct core::io::io_slice::IoSliceMut">IoSliceMut</a>&lt;'a&gt;],
+    bufs: &amp;'b mut [<a class="struct" href="https://doc.rust-lang.org/nightly/core/io/io_slice/struct.IoSliceMut.html" title="struct core::io::io_slice::IoSliceMut">IoSliceMut</a>&lt;'b&gt;],
     offset_blocks: <a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.u64.html">u64</a>,
     num_blocks: <a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.u64.html">u64</a>,
 ) -&gt; <a class="type" href="type.IoResult.html" title="type spdk::bdev::IoResult">IoResult</a>&lt;<a class="primitive" href="https://doc.rust-lang.org/nightly/std/primitive.unit.html">()</a>&gt;<div class="where">where
