@@ -33,7 +33,7 @@ zeroed buffers for reads:</p>
     accel: Accelerator,
 }
 
-<span class="kw">impl </span>IoChannelOps <span class="kw">for </span>NullRsChannel {}
+<span class="kw">unsafe impl </span>IoChannelOps <span class="kw">for </span>NullRsChannel {}
 
 <span class="doccomment">/// Implements the NullRs block device.
 ///
